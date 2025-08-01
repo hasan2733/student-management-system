@@ -9,8 +9,20 @@ public class AdmissionOfficer {
 
     AdmissionOfficer(String username,String password)
     {
-        this.username = username;
-        this.password = password;
+        if(username.length()>=4) {
+            this.username = username;
+        }
+        else
+        {
+            this.username = null;
+        }
+        if(password.length()>=8) {
+            this.password = password;
+        }
+        else
+        {
+            this.password = null;
+        }
     }
 
     boolean validLogin()
@@ -58,10 +70,24 @@ public class AdmissionOfficer {
                 }
             }
 
-            raf.seek(raf.length());
-            raf.writeBytes(username + "," + password + "\n");
-            raf.close();
-            System.out.println("Successfully registered");
+            try {
+                if (username.length() >= 4 && password.length() >= 8) {
+                    raf.seek(raf.length());
+                    raf.writeBytes(username + "," + password + "\n");
+                    raf.close();
+                    System.out.println("Successfully registered");
+                    return true;
+                }
+                else
+                {
+                    System.out.println("username must 4 character and password must 8 character");
+                    return false;
+                }
+            }
+            catch (NullPointerException e)
+            {
+                System.out.println("username must 4 character and password must 8 character");
+            }
             return true;
         }
         catch (FileNotFoundException e)

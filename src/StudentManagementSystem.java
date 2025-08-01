@@ -24,6 +24,13 @@ public class StudentManagementSystem {
                 sc.nextLine();
                 id = 0;
             }
+
+            if(id == 0)
+            {
+                System.out.println("Invalid ID");
+                raf.close();
+                return;
+            }
             boolean exits = false;
             try {
                 RandomAccessFile raf1 = new RandomAccessFile("student.txt", "r");
@@ -41,13 +48,15 @@ public class StudentManagementSystem {
                         exits = true;
                         break;
                     }
-                    raf1.close();
+
                 }
                 if(exits)
                 {
                     System.out.println("A student with this id already exists,try other..");
+                    raf1.close();
                     return;
                 }
+                raf1.close();
             }
             catch (Exception e)
             {

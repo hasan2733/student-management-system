@@ -34,7 +34,13 @@ public class Main {
                     String pass = sc.nextLine();
 
                     AdmissionOfficer admissionOfficer = new AdmissionOfficer(name,pass);
-                    admissionOfficer.registerOfficer();
+                    try {
+                        admissionOfficer.registerOfficer();
+                    }
+                    catch (Exception e)
+                    {
+                        System.out.println("Error Try Again...");
+                    }
                     break;
                 case 2:
                     System.out.print("Enter  username :");
