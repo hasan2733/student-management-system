@@ -71,7 +71,7 @@ public class StudentManagementSystem {
             System.out.print("Enter program : ");
             String program = sc.nextLine();
 
-            System.out.print("Enter bach : ");
+            System.out.print("Enter batch : ");
             int batch;
             try {
                 batch=sc.nextInt();
@@ -189,12 +189,26 @@ public class StudentManagementSystem {
             RandomAccessFile raf = new RandomAccessFile("course.txt","r");
             System.out.println("Enter the student id to view course");
             int id = sc.nextInt();
+            sc.nextLine();
             String line;
             boolean f = false;
             while ((line = raf.readLine()) != null)
             {
                 String[] parts = line.split(",");
-                int sid = Integer.parseInt(parts[0]);
+                if(parts.length<2)
+                    continue;
+                String idPart = parts[0].trim();
+                if(idPart.isEmpty())
+                    continue;
+
+                int sid;
+                try {
+                    sid = Integer.parseInt(parts[0]);
+                }
+                catch (NumberFormatException e)
+                {
+                    continue;
+                }
                 if(sid == id)
                 {
                     System.out.println("Course " + parts[1]);

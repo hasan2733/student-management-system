@@ -12,7 +12,7 @@ public class Student {
             if (id > 0) {
                 this.id = id;
             } else {
-                System.out.println("Invalid id");
+                this.id = 0;
             }
 
             if (name.length() >= 3) {
@@ -26,10 +26,10 @@ public class Student {
                 if (t) {
                     this.name = name;
                 } else {
-                    System.out.println("Invalid name");
+                    this.name = null;
                 }
             } else {
-                System.out.println("Invalid name");
+                this.name = null;
             }
 
             this.program = program;
@@ -43,13 +43,13 @@ public class Student {
             if (batch > 0) {
                 this.batch = batch;
             } else {
-                System.out.println("Invalid batch");
+                this.batch = 0;
             }
 
             if (cgpa > 0 && cgpa <= 4) {
                 this.cgpa = cgpa;
             } else {
-                System.out.println("Invalid Cgpa");
+                this.cgpa = 0.0;
             }
         }
         else
