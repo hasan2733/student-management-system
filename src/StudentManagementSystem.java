@@ -161,8 +161,18 @@ public class StudentManagementSystem {
             raf.seek(raf.length());
 
             System.out.print("Enter Student Id : ");
-            int id  = sc.nextInt();
-            sc.nextLine();
+
+            int id;
+            while(true) {
+                try {
+                    id = sc.nextInt();
+                    sc.nextLine();
+                    break;
+                } catch (Exception e) {
+                    System.out.println("Enter valid Input");
+                    sc.nextLine();
+                }
+            }
 
             System.out.print("Enter Course Name : ");
             String cname = sc.nextLine();
@@ -188,8 +198,20 @@ public class StudentManagementSystem {
         try{
             RandomAccessFile raf = new RandomAccessFile("course.txt","r");
             System.out.println("Enter the student id to view course");
-            int id = sc.nextInt();
-            sc.nextLine();
+            int id;
+            while (true){
+                try {
+                     id = sc.nextInt();
+                     sc.nextLine();
+                     break;
+                }
+                catch (Exception e)
+                {
+                    System.out.println("Enter valid id");
+                    sc.nextLine();
+                }
+            }
+
             String line;
             boolean f = false;
             while ((line = raf.readLine()) != null)
