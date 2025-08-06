@@ -169,7 +169,7 @@ public class StudentManagementSystem {
                     sc.nextLine();
                     break;
                 } catch (Exception e) {
-                    System.out.println("Enter valid Input");
+                    System.out.println("Enter valid Id");
                     sc.nextLine();
                 }
             }
