@@ -1,22 +1,31 @@
+/**
+ * A course assignment, persisted in {@code course.txt} as
+ * {@code studentId,courseName}.
+ */
 public class Course {
-    private int id;
-    private String course;
+    private final int id;
+    private final String course;
 
-    Course(int id,String course)
-    {
-        if(id>0)
-        {
-            this.id = id;
+    Course(int id, String course) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Student ID must be positive.");
         }
-        else
-        {
-            System.out.println("Invalid id");
+        if (course == null || course.trim().isEmpty() || course.contains(",")) {
+            throw new IllegalArgumentException("Course name is required (no commas).");
         }
-        this.course = course;
+        this.id = id;
+        this.course = course.trim();
     }
 
-    String toFileString(int id,String course)
-    {
+    int getId() {
+        return id;
+    }
+
+    String getCourse() {
+        return course;
+    }
+
+    String toFileString() {
         return id + "," + course + "\n";
     }
 }

@@ -1,86 +1,98 @@
+/**
+ * A student record, persisted in {@code student.txt} as
+ * {@code id,name,program,storedPassword,batch,cgpa}.
+ */
 public class Student {
-    private String name;
-    private int id;
-    private String program;
-    private int batch;
-    private String password;
-    private double cgpa;
+    private final int id;
+    private final String name;
+    private final String program;
+    private final String password;
+    private final int batch;
+    private final double cgpa;
 
-    Student(int id,String name,String program,String password,int batch,double cgpa,boolean v)
-    {
-        if(v) {
-            if (id > 0) {
-                this.id = id;
-            } else {
-                this.id = 0;
-            }
-
-            if (name.length() >= 3) {
-                boolean t = true;
-                for (int i = 0; i < name.length(); i++) {
-                    if (name.charAt(i) == '@' || name.charAt(i) == '!' || name.charAt(i) == '#' || name.charAt(i) == '$' || name.charAt(i) == '%' || name.charAt(i) == '^' || name.charAt(i) == '&' || name.charAt(i) == '*' || name.charAt(i) == '(' || name.charAt(i) == ')' || name.charAt(i) == '{' || name.charAt(i) == '}' || name.charAt(i) == '[' || name.charAt(i) == ']' || name.charAt(i) == '0' || name.charAt(i) == '1' || name.charAt(i) == '2' || name.charAt(i) == '3' || name.charAt(i) == '4' || name.charAt(i) == '5' || name.charAt(i) == '6' || name.charAt(i) == '7' || name.charAt(i) == '8' || name.charAt(i) == '9' || name.charAt(i) == '+' || name.charAt(i) == '_' || name.charAt(i) == '-' || name.charAt(i) == '/' || name.charAt(i) == '=') {
-                        t = false;
-                        break;
-                    }
-                }
-                if (t) {
-                    this.name = name;
-                } else {
-                    this.name = null;
-                }
-            } else {
-                this.name = null;
-            }
-
-            this.program = program;
-
-            if (password.length() >= 8) {
-                this.password = password;
-            } else {
-                System.out.println("Password minimum 8 character or more");
-            }
-
-            if (batch > 0) {
-                this.batch = batch;
-            } else {
-                this.batch = 0;
-            }
-
-            if (cgpa > 0 && cgpa <= 4) {
-                this.cgpa = cgpa;
-            } else {
-                this.cgpa = 0.0;
-            }
-        }
-        else
-        {
-           this.id = id;
-           this.name = name;
-           this.batch = batch;
-           this.password = password;
-           this.program = program;
-           this.cgpa = cgpa;
-
+    Student(int id, String name, String program, String password,
+            int batch, double cgpa, boolean validate) {
+        this.id = id;
+        this.name = name == null ? "" : name.trim();
+        this.program = program == null ? "" : program.trim();
+        this.password = password == null ? "" : password;
+        this.batch = batch;
+        this.cgpa = cgpa;
+        if (validate && !isValid()) {
+            throw new IllegalArgumentException(validationError());
         }
     }
 
-    int getId()
-    {
+    boolean isValid() {
+        return validationError() == null;
+    }
+
+    /** First validation problem found, or null when the record is valid. */
+    String validationError() {
+        if (id <= 0) {
+            return "Student ID must be a positive number.";
+        }
+        if (!isValidName(name)) {
+            return "Name must be at least 3 letters (letters, spaces, . and ' only).";
+        }
+        if (program.isEmpty() || program.contains(",")) {
+            return "Program is required (no commas).";
+        }
+        if (!AdmissionOfficer.isValidPassword(password)) {
+            return "Password must be at least 8 characters (no commas).";
+        }
+        if (batch <= 0) {
+            return "Batch must be a positive number.";
+        }
+        if (cgpa < 0.0 || cgpa > 4.0) {
+            return "CGPA must be between 0.00 and 4.00.";
+        }
+        return null;
+    }
+
+    static boolean isValidName(String name) {
+        if (name == null || name.trim().length() < 3) {
+            return false;
+        }
+        for (char c : name.trim().toCharArray()) {
+            if (!Character.isLetter(c) && c != ' ' && c != '.' && c != '\'') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    int getId() {
         return id;
     }
 
-    String toFIleString()
-    {
-        return id+","+name+","+program+","+password+","+batch+","+cgpa+"\n";
+    String getName() {
+        return name;
     }
 
-    void displayInto()
-    {
-        System.out.println("=========Student Information==========");
-        System.out.println("Id :" + id);
-        System.out.println("Name :" + name);
-        System.out.println("Program :" + program);
-        System.out.println("Batch :" + batch);
-        System.out.println("Cgpa :" + cgpa);
+    String getProgram() {
+        return program;
+    }
+
+    int getBatch() {
+        return batch;
+    }
+
+    double getCgpa() {
+        return cgpa;
+    }
+
+    String toFileString() {
+        return id + "," + name + "," + program + "," + password
+                + "," + batch + "," + cgpa + "\n";
+    }
+
+    void displayInfo() {
+        System.out.println("========= Student Information =========");
+        System.out.println("ID      : " + id);
+        System.out.println("Name    : " + name);
+        System.out.println("Program : " + program);
+        System.out.println("Batch   : " + batch);
+        System.out.printf("CGPA    : %.2f%n", cgpa);
     }
 }

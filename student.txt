@@ -1,2 +1,3 @@
-
-720,Abid Hasan,CSE,12345678,65,4.0
+# Demo data only — format: id,name,program,storedPassword,batch,cgpa
+1001,Demo Student,CSE,DEMO-ONLY-NOT-A-REAL-PASSWORD,65,3.75
+1002,Sample Learner,EEE,DEMO-ONLY-NOT-A-REAL-PASSWORD,64,3.50

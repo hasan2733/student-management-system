@@ -1,1 +1,3 @@
-abid.hasan,abid1234
+# Officer accounts are created from the app's Register option.
+# Format: username,pbkdf2$iterations$salt$hash  (passwords are never stored in plain text)
+# This sample file intentionally contains no real credentials.

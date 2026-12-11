@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="AI-generated illustration of the Student Management System console">
+  <rect width="960" height="600" fill="#06281E"/>
+  <rect x="150" y="70" width="660" height="460" rx="22" fill="#0B1F17"/>
+  <circle cx="195" cy="112" r="9" fill="#F87171"/><circle cx="228" cy="112" r="9" fill="#FBBF24"/><circle cx="261" cy="112" r="9" fill="#34D399"/>
+  <g font-family="Consolas, monospace" font-size="21" fill="#A7F3D0">
+    <text x="195" y="175">===== Student Management System =====</text>
+    <text x="195" y="218" fill="#ECFDF5">  1. Add Student</text>
+    <text x="195" y="254" fill="#ECFDF5">  2. View Student by ID</text>
+    <text x="195" y="290" fill="#ECFDF5">  3. Assign Course</text>
+    <text x="195" y="326" fill="#ECFDF5">  4. View Courses by ID</text>
+    <text x="195" y="362" fill="#ECFDF5">  5. List All Students</text>
+    <text x="195" y="398" fill="#ECFDF5">  6. Exit</text>
+    <text x="195" y="452" fill="#F59E0B">Choose an option : 5</text>
+    <text x="195" y="492">Total: 2 student(s), average CGPA 3.63</text>
+  </g>
+</svg>

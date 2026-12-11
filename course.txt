@@ -1,8 +1,4 @@
-
-720,cse281
-720,cse282
-720,mat241
-720,Eng101
-720,eng102
-720,CSE281
-720,MAT141
+# Demo data only — format: studentId,courseName
+1001,CSE281
+1001,MAT241
+1002,EEE201

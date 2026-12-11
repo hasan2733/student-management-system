@@ -1,105 +1,86 @@
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.RandomAccessFile;
 
-
+/**
+ * An admission officer account, persisted in {@code officer.txt} as
+ * {@code username,storedPassword} where the password is a PBKDF2 hash
+ * (see {@link Passwords}).
+ */
 public class AdmissionOfficer {
-    private String username;
-    private String password;
+    static final String FILE = "officer.txt";
 
-    AdmissionOfficer(String username,String password)
-    {
-        if(username.length()>=4) {
-            this.username = username;
-        }
-        else
-        {
-            this.username = null;
-        }
-        if(password.length()>=8) {
-            this.password = password;
-        }
-        else
-        {
-            this.password = null;
-        }
+    private final String username;
+    private final String password;
+
+    AdmissionOfficer(String username, String password) {
+        this.username = username == null ? "" : username.trim();
+        this.password = password == null ? "" : password;
     }
 
-    boolean validLogin()
-    {
-        try{
-            RandomAccessFile raf = new RandomAccessFile("officer.txt","r");
+    static boolean isValidUsername(String username) {
+        return username != null && username.trim().length() >= 4
+                && !username.contains(",") && !username.contains("\n");
+    }
+
+    static boolean isValidPassword(String password) {
+        return password != null && password.length() >= 8
+                && !password.contains(",") && !password.contains("\n");
+    }
+
+    boolean validLogin() {
+        if (username.isEmpty() || password.isEmpty()) {
+            return false;
+        }
+        try (RandomAccessFile raf = new RandomAccessFile(FILE, "r")) {
             String line;
-            while ((line = raf.readLine())!= null)
-            {
-                String[] parts = line.split(",");
-                if(parts[0].equals(username) && parts[1].equals(password))
-                {
-                    raf.close();
+            while ((line = raf.readLine()) != null) {
+                String[] parts = parseLine(line);
+                if (parts != null && parts[0].equalsIgnoreCase(username)
+                        && Passwords.verify(password, parts[1])) {
                     return true;
                 }
             }
-            raf.close();
-        }
-        catch (FileNotFoundException e)
-        {
-            System.out.println("File not Found");
-            e.printStackTrace();
-        }
-        catch (IOException e)
-        {
-            System.out.println("Failed to load");
-            e.printStackTrace();
+        } catch (IOException e) {
+            System.out.println("Could not read " + FILE + " — register first.");
         }
         return false;
     }
 
-    boolean registerOfficer()
-    {
-        try{
-            RandomAccessFile raf = new RandomAccessFile("officer.txt","rw");
+    boolean registerOfficer() {
+        if (!isValidUsername(username)) {
+            System.out.println("Username must be at least 4 characters (no commas).");
+            return false;
+        }
+        if (!isValidPassword(password)) {
+            System.out.println("Password must be at least 8 characters (no commas).");
+            return false;
+        }
+        try (RandomAccessFile raf = new RandomAccessFile(FILE, "rw")) {
             String line;
-            while ((line = raf.readLine()) != null)
-            {
-                String[] parts = line.split(",");
-                if(parts[0].equals(username))
-                {
-                    System.out.println("The user name already exit, please try others...");
-                    raf.close();
+            while ((line = raf.readLine()) != null) {
+                String[] parts = parseLine(line);
+                if (parts != null && parts[0].equalsIgnoreCase(username)) {
+                    System.out.println("That username already exists, please try another.");
                     return false;
                 }
             }
-
-            try {
-                if (username.length() >= 4 && password.length() >= 8) {
-                    raf.seek(raf.length());
-                    raf.writeBytes(username + "," + password + "\n");
-                    raf.close();
-                    System.out.println("Successfully registered");
-                    return true;
-                }
-                else
-                {
-                    System.out.println("username must 4 character and password must 8 character");
-                    return false;
-                }
-            }
-            catch (NullPointerException e)
-            {
-                System.out.println("username must 4 character and password must 8 character");
-            }
+            raf.seek(raf.length());
+            raf.writeBytes(username + "," + Passwords.hash(password) + "\n");
+            System.out.println("Successfully registered. You can log in now.");
             return true;
+        } catch (IOException e) {
+            System.out.println("Could not save to " + FILE + ": " + e.getMessage());
+            return false;
         }
-        catch (FileNotFoundException e)
-        {
-            System.out.println("File Not Found");
-            e.printStackTrace();
+    }
+
+    /** Returns {username, storedPassword}, or null for blank/comment/bad lines. */
+    private static String[] parseLine(String line) {
+        line = line.trim();
+        if (line.isEmpty() || line.startsWith("#")) {
+            return null;
         }
-        catch (IOException e)
-        {
-            System.out.println("Failed to laed");
-            e.printStackTrace();
-        }
-        return false;
+        String[] parts = line.split(",", 2);
+        return parts.length == 2 ? parts : null;
     }
 }

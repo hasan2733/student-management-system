@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Student Management System banner">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#06281E"/><stop offset="1" stop-color="#065F46"/>
+  </linearGradient></defs>
+  <rect width="1200" height="320" fill="url(#g)"/>
+  <circle cx="1060" cy="50" r="150" fill="#34D399" opacity="0.22"/>
+  <circle cx="90" cy="310" r="120" fill="#F59E0B" opacity="0.16"/>
+  <text x="70" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="700" fill="#ECFDF5">Student Management System</text>
+  <text x="74" y="195" font-family="Segoe UI, Arial, sans-serif" font-size="29" fill="#A7F3D0">Officer portal · student records · course assignment</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#06281E">
+    <rect x="74" y="232" width="150" height="40" rx="20" fill="#34D399"/><text x="149" y="259" text-anchor="middle" font-weight="700">Java</text>
+    <rect x="240" y="232" width="210" height="40" rx="20" fill="#F59E0B"/><text x="345" y="259" text-anchor="middle" font-weight="700">Flat-file store</text>
+    <rect x="466" y="232" width="230" height="40" rx="20" fill="#ECFDF5"/><text x="581" y="259" text-anchor="middle" font-weight="700">PBKDF2 passwords</text>
+  </g>
+</svg>
