@@ -1,0 +1,42 @@
+name: Build and release
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compile and test
+        run: |
+          javac -d out src/*.java tests/*.java
+          java -cp out SystemTest
+      - name: Build runnable jar
+        run: |
+          echo "Main-Class: Main" > manifest.mf
+          jar cfm student-management-system.jar manifest.mf -C out .
+      - name: Package
+        run: |
+          mkdir -p package
+          cp student-management-system.jar student.txt course.txt officer.txt README.md LICENSE package/
+          cd package && zip -r ../student-management-system.zip .
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-demo
+          name: Student Management System — downloadable demo
+          body: |
+            Ready-to-run bundle (Java 17+). Unzip and run:
+            `java -jar student-management-system.jar`
+            Demo data included; register your own officer account on first run.
+          files: student-management-system.zip
